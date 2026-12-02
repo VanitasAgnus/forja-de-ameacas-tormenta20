@@ -997,7 +997,6 @@
               </div>
             </div>
             <div id="caixa-info-bonusCumulativo" class="hidden p-2.5 rounded-lg bg-pergaminhoEscuro/90 border border-dourado text-xs text-tinta"></div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button type="button" onclick="testarChanceEncontroAleatorio()" class="py-2.5 px-3 bg-pergaminhoEscuro hover:bg-pergaminhoBorda border border-pergaminhoBorda text-tinta font-bold text-xs rounded-lg transition cursor-pointer">
                 Testar Checagem (1d20 + Bônus)
@@ -1997,8 +1996,7 @@
       mostrarToast(`Parâmetros de ${papel} ND ${nd} aplicados ao Criador!`);
     }
 
-    let estadoCriatura = {
-      ataques: [],
+    let estadoCriatura = {      ataques: [],
       habilidades: [],
       atributos: {
         For: { val: 3, nulo: false },
@@ -2022,14 +2020,11 @@
 let filtroBibliotecaAtual = 'Todas';
 let filtroMagiasAtual = 'Todas';
 let campoAtivoEmEdicao = null;
+let emAtualizacaoCriatura = false;
 
     function capturarEstadoFocoAtual() {
       const el = document.activeElement;
       if (!el || !el.dataset || !el.dataset.focusKey) {
-        campoAtivoEmEdicao = null;
-        return;
-      }
-      if (el.dataset.focusKey.endsWith('-bonusDano')) {
         campoAtivoEmEdicao = null;
         return;
       }
@@ -2044,37 +2039,26 @@ let campoAtivoEmEdicao = null;
         start = null;
         end = null;
       }
-      campoAtivoEmEdicao = {
-        key: el.dataset.focusKey,
-        start,
-        end
-      };
+      campoAtivoEmEdicao = { key: el.dataset.focusKey, start, end };
     }
 
     function restaurarEstadoFocoAtual() {
-      if (!campoAtivoEmEdicao) return;
-      if (campoAtivoEmEdicao.key.endsWith('-bonusDano')) {
-        campoAtivoEmEdicao = null;
-        return;
-      }
-      const alvo = document.querySelector(`[data-focus-key="${campoAtivoEmEdicao.key}"]`);
-      if (!alvo) {
-        campoAtivoEmEdicao = null;
-        return;
-      }
+      const salvo = campoAtivoEmEdicao;
+      campoAtivoEmEdicao = null; // nunca reaproveita um foco antigo
+      if (!salvo) return;
+      const alvo = document.querySelector(`[data-focus-key="${salvo.key}"]`);
+      if (!alvo) return;
       if (document.activeElement !== alvo) {
         alvo.focus({ preventScroll: true });
       }
       if (
-        typeof campoAtivoEmEdicao.start === 'number' &&
-        typeof campoAtivoEmEdicao.end === 'number' &&
+        typeof salvo.start === 'number' &&
+        typeof salvo.end === 'number' &&
         typeof alvo.setSelectionRange === 'function'
       ) {
         try {
           const maxLen = String(alvo.value || '').length;
-          const s = Math.min(campoAtivoEmEdicao.start, maxLen);
-          const e = Math.min(campoAtivoEmEdicao.end, maxLen);
-          alvo.setSelectionRange(s, e);
+          alvo.setSelectionRange(Math.min(salvo.start, maxLen), Math.min(salvo.end, maxLen));
         } catch (err) {
           // Alguns inputs numéricos podem não suportar setSelectionRange
         }
@@ -2568,6 +2552,7 @@ let campoAtivoEmEdicao = null;
     }
 
     function finalizarEdicaoAtaque(id, campo, valor) {
+      if (emAtualizacaoCriatura) return; // blur causado pela propria renderizacao
       const atq = estadoCriatura.ataques.find(a => a.id === id);
       if (!atq) return;
       if (campo === 'bonusAtaque') {
@@ -2591,7 +2576,7 @@ let campoAtivoEmEdicao = null;
       } else if (campo === 'multCritico') {
         atq.multCritico = Math.max(1, parseNumericoSuave(valor, 2));
       }
-      atualizarCriatura();
+      setTimeout(atualizarCriatura, 0);
     }
 
     function ajustarBonusDanoParaAlvo() {
@@ -2655,7 +2640,7 @@ let campoAtivoEmEdicao = null;
             </div>
             <div class="col-span-6 sm:col-span-3">
               <label class="block text-[10px] font-bold uppercase text-tintaSuave">Arma / Ataque</label>
-              <input type="text" value="${atq.nome}" oninput="editarAtaque(${atq.id}, 'nome', this.value)"
+              <input type="text" data-focus-key="atq-${atq.id}-nome" value="${atq.nome}" oninput="editarAtaque(${atq.id}, 'nome', this.value)"
                 class="w-full px-2 py-1 bg-white border border-pergaminhoBorda rounded text-xs font-semibold" />
             </div>
             <div class="col-span-4 sm:col-span-2">
@@ -2770,7 +2755,7 @@ let campoAtivoEmEdicao = null;
               </div>
               <div>
                 <label class="block text-[10px] font-bold uppercase text-tintaSuave mb-0.5">Efeito / Condição no Alvo (Opcional)</label>
-                <input type="text" placeholder="Ex: alvo fica em chamas ou lento (Fort CD {CD} evita)" value="${exEfeito}"
+                <input type="text" data-focus-key="atq-${atq.id}-extraEfeito" placeholder="Ex: alvo fica em chamas ou lento (Fort CD {CD} evita)" value="${exEfeito}"
                   oninput="editarAtaque(${atq.id}, 'extraEfeito', this.value)"
                   class="w-full px-2 py-1 bg-pergaminho border border-pergaminhoBorda rounded text-xs" />
               </div>
@@ -3010,8 +2995,7 @@ let campoAtivoEmEdicao = null;
               <div class="sm:col-span-3">
                 <label class="block text-[10px] font-bold uppercase text-tintaSuave mb-0.5">Ação</label>
                 <select id="edit-hab-acao-${hab.id}" class="w-full px-2 py-1 bg-white border border-pergaminhoBorda rounded text-xs font-semibold">
-                  <option value="" ${hab.acao === '' ? 'selected' : ''}>Passiva</option>
-                  <option value="Livre" ${hab.acao === 'Livre' ? 'selected' : ''}>Livre</option>
+                  <option value="" ${hab.acao === '' ? 'selected' : ''}>Passiva</option>                  <option value="Livre" ${hab.acao === 'Livre' ? 'selected' : ''}>Livre</option>
                   <option value="Movimento" ${hab.acao === 'Movimento' ? 'selected' : ''}>Movimento</option>
                   <option value="Padrão" ${hab.acao === 'Padrão' ? 'selected' : ''}>Padrão</option>
                   <option value="Completa" ${hab.acao === 'Completa' ? 'selected' : ''}>Completa</option>
@@ -3135,8 +3119,9 @@ let campoAtivoEmEdicao = null;
     }
 
     function finalizarAtributo(atr, val) {
+      if (emAtualizacaoCriatura) return; // blur causado pela propria renderizacao
       estadoCriatura.atributos[atr].val = parseNumericoSuave(val, 0);
-      atualizarCriatura();
+      setTimeout(atualizarCriatura, 0);
     }
 
     function adicionarPericia() {
@@ -3205,7 +3190,21 @@ let campoAtivoEmEdicao = null;
       });
     }
 
+    // O innerHTML dos ataques remove o campo focado, e o navegador dispara 'blur' nele,
+    // o que chamava atualizarCriatura de novo no meio da renderizacao e apagava o foco salvo.
+    // Esta trava ignora a chamada aninhada.
     function atualizarCriatura() {
+      if (emAtualizacaoCriatura) return;
+      emAtualizacaoCriatura = true;
+      try {
+        atualizarCriaturaInterno();
+      } finally {
+        emAtualizacaoCriatura = false;
+      }
+    }
+
+    function atualizarCriaturaInterno() {
+      capturarEstadoFocoAtual();
       const papel = document.getElementById('c-papel').value;
       const nd = document.getElementById('c-nd').value;
       const isChefe = !!document.getElementById('c-chefe-final')?.checked;
@@ -3995,8 +3994,7 @@ let campoAtivoEmEdicao = null;
       }
       if (qtdSolos >= 2) {
         alertas.push({
-          cor: 'bg-orange-100 border-orange-400 text-orange-950',
-          texto: `Múltiplos Solos (${qtdSolos}): somam múltiplas ações e dano elevado, podendo deixar o combate longo ou muito mais letal.`
+          cor: 'bg-orange-100 border-orange-400 text-orange-950',          texto: `Múltiplos Solos (${qtdSolos}): somam múltiplas ações e dano elevado, podendo deixar o combate longo ou muito mais letal.`
         });
       }
       if (qtdEspeciais > 0 && qtdLacaios === 0 && qtdSolos === 0) {
