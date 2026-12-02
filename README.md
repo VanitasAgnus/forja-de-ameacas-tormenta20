@@ -1,91 +1,95 @@
 # Forja de Ameaças — Tormenta20
 
-Oficina digital para criar, ajustar e organizar ameaças de **Tormenta20 — Edição Jogo do Ano**, preparar encontros e consultar parâmetros de criaturas.
+**Oficina digital para criar ameaças, montar encontros e gerar tesouros e recompensas para suas aventuras em Arton.**
 
-**[Acessar a Forja de Ameaças](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/)**
+[**Acessar a Forja de Ameaças**](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/)
+
+A Forja de Ameaças é uma ferramenta de apoio para mestres de **Tormenta20 — Edição Jogo do Ano**. O projeto reúne, em uma única página, um criador guiado de criaturas, ferramentas de preparação de encontros, geradores aleatórios, um bestiário pessoal e tabelas de referência.
 
 ---
 
-## Sobre o projeto
-
-A Forja de Ameaças reúne ferramentas de apoio para mestres de RPG que desejam montar criaturas personalizadas, consultar referências de criação e preparar desafios para suas mesas em Arton.
-
-O projeto funciona diretamente no navegador, em uma única página HTML. Não é necessário instalar programas ou configurar um servidor.
-
-## Funcionalidades
+## O que você encontra na ferramenta
 
 ### 1. Criador de Ameaças
 
-Permite montar uma criatura por etapas, definindo sua identidade, características e capacidades de combate. A ficha é atualizada na prévia conforme os dados são preenchidos.
+O criador organiza a construção de uma criatura em sete etapas. A ficha pode ser acompanhada durante o preenchimento e ajustada conforme a proposta da ameaça.
 
-Entre os recursos disponíveis estão:
+| Etapa | O que define |
+|---|---|
+| **1 — Conceito, Tipo, Tamanho & Papel** | Identidade da criatura, sua origem ou natureza, porte e função no combate. |
+| **2 — Nível de Desafio (ND) & Patamar** | Nível de desafio pretendido e patamar de referência para a criação. |
+| **3 — Estatísticas de Combate** | Valores defensivos e demais estatísticas centrais para o confronto. |
+| **4 — Ataques & Dano Médio** | Ataques da criatura e seus valores de dano. |
+| **5 — Habilidades & Poderes** | Capacidades especiais, poderes e recursos que dão personalidade mecânica à ameaça. |
+| **6 — Atributos & Perícias** | Atributos e perícias relevantes para a ficha. |
+| **7 — Equipamento, Tesouro & Recursos Extraíveis** | Itens carregados, recompensas e materiais que podem ser obtidos da criatura. |
 
-- Definição de nome, conceito, tipo, tamanho e papel de combate.
-- Ajuste de parâmetros como ND, atributos defensivos, pontos de vida e resistências.
-- Configuração de ataques e dano médio, com ferramentas auxiliares para ajustar o dano desejado.
-- Inclusão de habilidades, poderes e opções de conjuração a partir de uma biblioteca rápida.
-- Registro de informações adicionais, como equipamentos, imunidades, redução de dano e recursos extraíveis.
-- Prévia da ficha, com opções para copiar o texto, imprimir, exportar em JSON ou salvar no Bestiário.
+A ferramenta também disponibiliza exemplos prontos para servir de ponto de partida. Ao concluir a criação, use as opções da própria ficha para copiar, imprimir, exportar ou guardar a ameaça, conforme os comandos disponíveis na interface.
 
-A ferramenta também oferece exemplos prontos para carregar e usar como ponto de partida.
+### 2. Calculadora de Encontros & Desafios Compostos
 
-### 2. Encontros & Aleatórios
+Ajuda a planejar confrontos com mais de uma criatura e avaliar a composição do grupo de inimigos.
 
-Área destinada à preparação e avaliação de encontros.
+- Adicione as ameaças que participarão do encontro.
+- Ajuste a quantidade de cada criatura.
+- Consulte os dados do encontro e os alertas de composição.
+- Confira informações de XP e tesouro associadas às criaturas incluídas.
 
-- Calculadora de encontros e desafios compostos.
-- Montagem de grupos de ameaças com quantidade, ND e papel de combate.
-- Consulta de informações relacionadas a XP, tesouro e composição do encontro.
-- Ferramentas de geração de encontros aleatórios por ambiente e fonte de ameaças.
+### 3. Gerador de Encontros Aleatórios
 
-### 3. Bestiário Salvo
+Gera sugestões de encontros para dar suporte à preparação de aventuras e oferecer inspiração quando o mestre precisa de um desafio rapidamente.
 
-Espaço para organizar as criaturas criadas.
+### 4. Gerador de Tesouros & Recompensas
 
-- Salvar fichas para reutilizá-las posteriormente.
-- Carregar uma criatura novamente no Criador de Ameaças.
-- Enviar uma criatura salva diretamente para a composição de um encontro.
-- Excluir fichas que não são mais necessárias.
-- Exportar o Bestiário completo em JSON ou importar arquivos JSON de fichas e coleções.
+Ferramenta para gerar recompensas e tesouros, auxiliando na distribuição de riquezas, itens e outros recursos encontrados durante a aventura.
 
-**Atenção:** as criaturas salvas ficam armazenadas no armazenamento local do navegador. Elas não são sincronizadas automaticamente entre navegadores ou dispositivos. Use a exportação JSON para manter uma cópia de segurança.
+### 5. Bestiário Salvo & Backup JSON
 
-### 4. Parâmetros de Criaturas
+Permite guardar e organizar ameaças criadas para reutilizá-las em outras sessões.
 
-Tabela de consulta com parâmetros organizados por ND e papel de combate.
+O bestiário também conta com recursos de backup em JSON, permitindo exportar os dados salvos e importá-los novamente quando necessário.
 
-É possível alternar entre:
+> **Importante:** os dados guardados no navegador ficam associados ao armazenamento local daquele navegador e dispositivo. Eles não são sincronizados automaticamente entre computadores ou navegadores. Exporte o backup JSON periodicamente para evitar perder suas fichas.
 
-- **Solo:** referência para ameaças que atuam individualmente como oponentes centrais.
-- **Lacaio:** referência para criaturas que costumam aparecer em grupos ou apoiar uma ameaça principal.
-- **Especial:** referência para criaturas com características e funções específicas.
+### 6. Parâmetros de Criaturas — Tabela 2-3
 
-Os valores da tabela podem ser aplicados diretamente no Criador de Ameaças.
+Tabela de consulta dos parâmetros de criaturas por **Nível de Desafio** e papel de combate. A interface permite alternar entre as referências de:
+
+- **Solo**
+- **Lacaio**
+- **Especial**
+
+Os valores servem como apoio durante a criação e o ajuste de ameaças.
 
 ---
 
-## Termos e abreviações
+## Glossário
 
-| Termo | Significado |
+| Abreviação | Significado |
 |---|---|
-| **ND** | Nível de Desafio. Indica a referência de desafio de uma ameaça. |
-| **PV** | Pontos de Vida. Representam quanto dano a criatura pode suportar. |
-| **PM** | Pontos de Mana. Recurso usado por criaturas que possuem habilidades que consomem mana. |
-| **CD** | Classe de Dificuldade. Valor usado para definir a dificuldade de testes contra habilidades e efeitos. |
-| **RD** | Redução de Dano. Diminui o dano recebido conforme o valor indicado. |
+| **ND** | Nível de Desafio. Referência do desafio oferecido por uma ameaça. |
+| **PV** | Pontos de Vida. Quanto dano a criatura pode suportar antes de cair. |
+| **PM** | Pontos de Mana. Recurso gasto por habilidades que exigem mana. |
+| **CD** | Classe de Dificuldade. Número que os personagens precisam alcançar em testes para resistir a um efeito ou superar um desafio. |
+| **RD** | Redução de Dano. Reduz o dano sofrido conforme o valor indicado. |
 | **XP** | Pontos de experiência concedidos pelo desafio. |
 | **TC** | Tibares de cobre. |
-| **T$** | Tibares (moeda padrão de Tormenta20). |
+| **T$** | Tibares. Símbolo monetário usado pelo sistema. |
 | **TO** | Tibares de ouro. |
 
-## Como utilizar
+---
+
+## Como começar
 
 1. Abra a [Forja de Ameaças](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/).
-2. Escolha uma das abas no menu superior.
-3. No Criador, preencha os campos e acompanhe a prévia da ficha.
-4. Salve as criaturas que deseja reutilizar no Bestiário.
-5. Na preparação de encontros, adicione as ameaças necessárias e consulte os resultados.
-6. Exporte o Bestiário em JSON periodicamente para manter um backup.
+2. Entre no **Criador de Ameaças** e percorra as sete etapas para montar sua criatura.
+3. Consulte a ficha e ajuste os valores de acordo com o papel que ela terá na aventura.
+4. Guarde as criaturas importantes no **Bestiário Salvo**.
+5. Use a calculadora para reunir ameaças e preparar encontros.
+6. Gere tesouros e recompensas quando precisar.
+7. Faça backups JSON do seu bestiário para preservar suas criações.
+
+---
 
 ## Tecnologias
 
@@ -95,16 +99,15 @@ Os valores da tabela podem ser aplicados diretamente no Criador de Ameaças.
 - Tailwind CSS via CDN
 - Google Fonts
 
-O projeto é executado no navegador e não exige etapa de compilação.
+A aplicação é executada diretamente no navegador, sem necessidade de instalação ou processo de compilação.
 
 ## Observações
 
-- A ferramenta foi desenvolvida como material de apoio para preparação de sessões de Tormenta20.
-- Os resultados devem ser conferidos e adaptados pelo mestre conforme o grupo, o contexto da aventura e as decisões da mesa.
-- O uso da ferramenta não substitui a consulta aos livros e materiais de referência do sistema.
-- Tormenta20 e seus materiais são propriedade de seus respectivos titulares. Este projeto é uma ferramenta de fã, sem vínculo oficial ou endosso dos detentores da marca.
+- A ferramenta é um apoio à preparação de sessões. O mestre continua livre para ajustar os resultados ao grupo, à aventura e ao ritmo da mesa.
+- Confira os valores e as regras nos livros oficiais de Tormenta20 sempre que precisar de uma referência normativa.
+- **Tormenta20** e seus materiais são propriedade de seus respectivos titulares. Este é um projeto independente de fã, sem vínculo oficial ou endosso dos detentores da marca.
 
 ---
 
 **Forja de Ameaças — Tormenta20**  
-*Crie suas ameaças. Prepare seus encontros. Dê forma aos perigos de Arton.*
+*Forje criaturas. Prepare desafios. Povoе Arton de perigos.*
