@@ -2,7 +2,7 @@
 
 **Oficina digital para criar ameaças, montar encontros e gerar tesouros e recompensas para suas aventuras em Arton.**
 
-[**Acessar a Forja de Ameaças**](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/)
+[**Acessar a Forja de Ameaças**](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/?v=4)
 
 A Forja de Ameaças é uma ferramenta de apoio para mestres de **Tormenta20 — Edição Jogo do Ano**. Esta documentação acompanha a versão **v4** da aplicação. O projeto reúne, em uma única página, um criador guiado de criaturas, ferramentas de preparação de encontros, geradores aleatórios, um bestiário pessoal e tabelas de referência.
 
@@ -92,7 +92,7 @@ Os valores servem como apoio durante a criação e o ajuste de ameaças.
 
 ## Como começar
 
-1. Abra a [Forja de Ameaças](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/).
+1. Abra a [Forja de Ameaças](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/?v=4).
 2. Entre no **Criador de Ameaças** e percorra as sete etapas para montar sua criatura.
 3. Consulte a ficha e ajuste os valores de acordo com o papel que ela terá na aventura.
 4. Guarde as criaturas importantes no **Bestiário Salvo**.
