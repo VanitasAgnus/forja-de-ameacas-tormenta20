@@ -4,7 +4,17 @@
 
 [**Acessar a Forja de Ameaças**](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/)
 
-A Forja de Ameaças é uma ferramenta de apoio para mestres de **Tormenta20 — Edição Jogo do Ano**. O projeto reúne, em uma única página, um criador guiado de criaturas, ferramentas de preparação de encontros, geradores aleatórios, um bestiário pessoal e tabelas de referência.
+A Forja de Ameaças é uma ferramenta de apoio para mestres de **Tormenta20 — Edição Jogo do Ano**. Esta documentação acompanha a versão **v3** da aplicação. O projeto reúne, em uma única página, um criador guiado de criaturas, ferramentas de preparação de encontros, geradores aleatórios, um bestiário pessoal e tabelas de referência.
+
+---
+
+## Atualização v3
+
+A versão v3 reúne a aplicação em uma página HTML única e aprimora a experiência de criação e preparação de sessões. O Criador de Ameaças mantém o fluxo guiado em sete etapas, com edição das características da criatura e acompanhamento da ficha durante a montagem. A interface inclui recursos de organização e edição de habilidades, campos de ficha e controles para ajustar os dados criados.
+
+Também estão disponíveis ferramentas integradas para montar encontros, gerar sugestões aleatórias por ambiente e faixa de desafio, produzir tesouros e recompensas, consultar parâmetros de criaturas e administrar um bestiário local. Resultados do gerador de encontros podem ser enviados diretamente à Calculadora de Encontros para continuar a preparação.
+
+> **Nota de versão:** a v3 é a versão atualmente publicada no site. Os dados do Bestiário continuam armazenados localmente no navegador; mantenha backups JSON para preservar suas ameaças.
 
 ---
 
@@ -34,18 +44,19 @@ Ajuda a planejar confrontos com mais de uma criatura e avaliar a composição do
 - Ajuste a quantidade de cada criatura.
 - Consulte os dados do encontro e os alertas de composição.
 - Confira informações de XP e tesouro associadas às criaturas incluídas.
+- Use as sugestões do gerador aleatório para adicionar ameaças ao encontro e recalcular a composição.
 
 ### 3. Gerador de Encontros Aleatórios
 
-Gera sugestões de encontros para dar suporte à preparação de aventuras e oferecer inspiração quando o mestre precisa de um desafio rapidamente.
+Gera sugestões de encontros por ambiente, com opções de referência de fonte e faixa de ND. Inclui uma checagem de encontro aleatório com bônus cumulativo e permite enviar a sugestão gerada diretamente para a calculadora.
 
 ### 4. Gerador de Tesouros & Recompensas
 
-Ferramenta para gerar recompensas e tesouros, auxiliando na distribuição de riquezas, itens e outros recursos encontrados durante a aventura.
+Ferramenta para gerar recompensas e tesouros, auxiliando na distribuição de riquezas, itens e outros recursos encontrados durante a aventura. Oferece modos de recompensa e opções de resultado para apoiar diferentes situações de jogo.
 
 ### 5. Bestiário Salvo & Backup JSON
 
-Permite guardar e organizar ameaças criadas para reutilizá-las em outras sessões.
+Permite guardar, visualizar e administrar ameaças criadas para reutilizá-las em outras sessões.
 
 O bestiário também conta com recursos de backup em JSON, permitindo exportar os dados salvos e importá-los novamente quando necessário.
 
