@@ -997,6 +997,7 @@
               </button>
             </div>
             <div id="caixa-info-extracao" class="hidden mb-3 p-2.5 rounded-lg bg-pergaminhoEscuro/90 border border-dourado text-xs text-tinta"></div>
+
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-lg bg-pergaminho border border-dourado/80">
               <div>
                 <label class="block text-xs font-bold uppercase text-tintaSuave mb-1">Categoria de Tesouro</label>
@@ -1996,7 +1997,8 @@
         '8':   { atq: 24, dano: 68,  def: 31, resForte: 21, resMedia: 15, resFraca: 8,  pv: 224,  cd: 28 },
         '9':   { atq: 25, dano: 74,  def: 32, resForte: 21, resMedia: 15, resFraca: 9,  pv: 252,  cd: 30 },
         '10':  { atq: 27, dano: 80,  def: 34, resForte: 22, resMedia: 16, resFraca: 10, pv: 280,  cd: 32 },
-        '11':  { atq: 32, dano: 130, def: 39, resForte: 24, resMedia: 18, resFraca: 11, pv: 385,  cd: 33 },        '12':  { atq: 34, dano: 144, def: 41, resForte: 26, resMedia: 20, resFraca: 12, pv: 420,  cd: 35 },
+        '11':  { atq: 32, dano: 130, def: 39, resForte: 24, resMedia: 18, resFraca: 11, pv: 385,  cd: 33 },
+        '12':  { atq: 34, dano: 144, def: 41, resForte: 26, resMedia: 20, resFraca: 12, pv: 420,  cd: 35 },
         '13':  { atq: 35, dano: 158, def: 42, resForte: 26, resMedia: 20, resFraca: 13, pv: 455,  cd: 37 },
         '14':  { atq: 37, dano: 172, def: 44, resForte: 28, resMedia: 22, resFraca: 14, pv: 490,  cd: 40 },
         '15':  { atq: 41, dano: 186, def: 48, resForte: 28, resMedia: 22, resFraca: 15, pv: 525,  cd: 42 },
@@ -2995,7 +2997,8 @@
         }`;
         btn.onclick = () => {
           filtroMagiasAtual = circ;
-          renderizarBibliotecaMagias();        };
+          renderizarBibliotecaMagias();
+        };
         filtrosEl.appendChild(btn);
       });
 
@@ -3994,7 +3997,8 @@
             <span class="font-bold text-tinta">${p.nome}</span>
             <span class="font-black text-carmesim ml-1">${formatarSinal(total)}</span>
           </div>
-          <div class="flex items-center gap-1">            <select onchange="alterarBonusPericia('${p.nome}', this.value)"
+          <div class="flex items-center gap-1">
+            <select onchange="alterarBonusPericia('${p.nome}', this.value)"
               class="px-1 py-0.5 bg-pergaminho border border-pergaminhoBorda rounded text-[11px] font-semibold">
               <option value="0" ${p.bonusExtra === 0 ? 'selected' : ''}>+0</option>
               <option value="2" ${p.bonusExtra === 2 ? 'selected' : ''}>+2 Racial</option>
@@ -4993,7 +4997,8 @@
           itemSorteado = magicos[rolarDado(magicos.length) - 1];
           tipoItem = 'Item Mágico';
         } else if (rol >= 60 || ndNum >= 5) {
-          itemSorteado = superiores[rolarDado(superiores.length) - 1];          tipoItem = 'Item Superior';
+          itemSorteado = superiores[rolarDado(superiores.length) - 1];
+          tipoItem = 'Item Superior';
         }
 
         const riqueza = (rolarDado(100) <= 55) ? riquezas[rolarDado(riquezas.length) - 1] : null;
