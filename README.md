@@ -2,21 +2,21 @@
 
 **Oficina digital para criar ameaças, montar encontros e gerar tesouros e recompensas para suas aventuras em Arton.**
 
-[**Acessar a Forja de Ameaças**](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/?v=4)
+[**Acessar a Forja de Ameaças**](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/?v=5)
 
-A Forja de Ameaças é uma ferramenta de apoio para mestres de **Tormenta20 — Edição Jogo do Ano**. Esta documentação acompanha a versão **v4** da aplicação. O projeto reúne, em uma única página, um criador guiado de criaturas, ferramentas de preparação de encontros, geradores aleatórios, um bestiário pessoal e tabelas de referência.
+A Forja de Ameaças é uma ferramenta de apoio para mestres de **Tormenta20 — Edição Jogo do Ano**. Esta documentação acompanha a versão **v5** da aplicação. O projeto reúne, em uma única página, um criador guiado de criaturas, ferramentas de preparação de encontros, geradores aleatórios, um bestiário pessoal e tabelas de referência.
 
 ---
 
-## Atualização v4
+## Atualização v5
 
-A versão v4 é a versão publicada no site e está organizada em módulos acessíveis pela navegação principal. O Criador de Ameaças mantém o processo em sete etapas e oferece recursos para montar ataques, ajustar dano, selecionar habilidades e poderes, preencher atributos e perícias e definir equipamentos e recompensas.
+A versão v5 é a versão publicada no site e está organizada em módulos acessíveis pela navegação principal. O Criador de Ameaças mantém o processo em sete etapas e oferece recursos para montar ataques, ajustar dano, selecionar habilidades e poderes, preencher atributos e perícias e definir equipamentos e recompensas.
 
 O catálogo de habilidades apresenta opções organizadas por categorias — como defesa, sentidos, ataque e mobilidade — e inclui capacidades especiais e magias separadas por círculos. A ficha também oferece ações para copiar o texto, imprimir, trabalhar com JSON e salvar ou abrir criaturas.
 
 A aplicação reúne ainda a Calculadora de Encontros, o Gerador de Encontros Aleatórios, o Gerador de Tesouros e Recompensas, o Bestiário Salvo e a tabela de parâmetros de criaturas.
 
-> **Nota de versão:** a v4 é a versão atualmente publicada no site. As ameaças guardadas no Bestiário ficam no armazenamento local do navegador; exporte backups JSON para preservar suas criações.
+> **Nota de versão:** a v5 é a versão atualmente publicada no site. As ameaças guardadas no Bestiário ficam no armazenamento local do navegador; exporte backups JSON para preservar suas criações.
 
 ---
 
@@ -92,7 +92,7 @@ Os valores servem como apoio durante a criação e o ajuste de ameaças.
 
 ## Como começar
 
-1. Abra a [Forja de Ameaças](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/?v=4).
+1. Abra a [Forja de Ameaças](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/?v=5).
 2. Entre no **Criador de Ameaças** e percorra as sete etapas para montar sua criatura.
 3. Consulte a ficha e ajuste os valores de acordo com o papel que ela terá na aventura.
 4. Guarde as criaturas importantes no **Bestiário Salvo**.
