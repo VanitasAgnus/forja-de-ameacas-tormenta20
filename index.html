@@ -196,32 +196,35 @@
       color: #ebe8df !important;
     }
 
-    html.dark-theme .parchment-bg {
+    html.dark-theme .parchment-bg,
+    html.dark-theme footer,
+    html.dark-theme .grimoire-border {
       background-color: #17191e !important;
     }
 
     html.dark-theme .grimoire-border {
       border-color: #a32924 !important;
-      box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.38),
-        inset 0 0 0 2px #17191e,
-        inset 0 0 0 3px #45474d;
+    }
+
+    /* Uma única cor para superfícies; os vermelhos ficam reservados aos títulos e ações. */
+    html.dark-theme main,
+    html.dark-theme main section,
+    html.dark-theme main article,
+    html.dark-theme main div,
+    html.dark-theme main td,
+    html.dark-theme main th,
+    html.dark-theme main table,
+    html.dark-theme main tbody,
+    html.dark-theme main thead,
+    html.dark-theme #ficha-card-export,
+    html.dark-theme #painel-resultado-encontro,
+    html.dark-theme #pf-previa-render,
+    html.dark-theme .ally-section {
+      background-color: #24272d !important;
     }
 
     html.dark-theme main section,
     html.dark-theme main article,
-    html.dark-theme #ficha-card-export,
-    html.dark-theme #painel-resultado-encontro,
-    html.dark-theme #pf-previa-render,
-    html.dark-theme #lista-grimorio,
-    html.dark-theme #lista-grimorio-completa,
-    html.dark-theme main [class*="bg-white"],
-    html.dark-theme main [class*="bg-pergaminho"],
-    html.dark-theme main [class*="bg-pergaminhoEscuro"],
-    html.dark-theme main [class*="bg-[#fbf8f1]"] {
-      background-color: #24272d !important;
-    }
-
     html.dark-theme main [class*="border-pergaminhoBorda"],
     html.dark-theme main [class*="border-carmesim"],
     html.dark-theme #ficha-card-export,
@@ -230,27 +233,20 @@
       border-color: #4a4d54 !important;
     }
 
-    html.dark-theme #ficha-oficial-render,
-    html.dark-theme #painel-resultado-encontro,
-    html.dark-theme #pf-previa-render,
-    html.dark-theme .ally-section,
+    html.dark-theme main,
     html.dark-theme main p,
     html.dark-theme main td,
     html.dark-theme main th,
     html.dark-theme main label,
-    html.dark-theme main [class*="text-tinta"] {
+    html.dark-theme main span,
+    html.dark-theme main div,
+    html.dark-theme main strong {
       color: #dddacf !important;
     }
 
-    html.dark-theme main [class*="text-tintaSuave"],
-    html.dark-theme main span[class*="text-tinta"],
-    html.dark-theme main small {
-      color: #aaa9a3 !important;
-    }
-
-    html.dark-theme main [class*="text-carmesim"],
     html.dark-theme main h2,
     html.dark-theme main h3,
+    html.dark-theme main [class*="text-carmesim"],
     html.dark-theme #ficha-oficial-render strong,
     html.dark-theme #ficha-oficial-render .threat-name,
     html.dark-theme #ficha-oficial-render .threat-nd,
@@ -258,16 +254,18 @@
       color: #ef7a72 !important;
     }
 
+    html.dark-theme main [class*="text-tintaSuave"] {
+      color: #aaa9a3 !important;
+    }
+
     html.dark-theme main [class*="bg-carmesim"] {
       background-color: #a52d29 !important;
     }
 
-    html.dark-theme main [class*="hover\\:bg-carmesim"]:hover {
-      background-color: #7f2321 !important;
-    }
-
-    html.dark-theme main [class*="bg-carmesimEscuro"] {
-      background-color: #1f2227 !important;
+    html.dark-theme main [class*="bg-carmesimEscuro"],
+    html.dark-theme main [class*="bg-pergaminhoEscuro"],
+    html.dark-theme main [class*="bg-pergaminho"] {
+      background-color: #1d2025 !important;
     }
 
     html.dark-theme input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
@@ -283,20 +281,9 @@
       color: #8f918f !important;
     }
 
-    html.dark-theme .ally-section {
-      background-color: #24272d !important;
-      border-left-color: #6f737b !important;
-    }
-
     html.dark-theme .statblock-divider,
     html.dark-theme .statblock-divider-full {
       background-color: #696c73 !important;
-    }
-
-    html.dark-theme table,
-    html.dark-theme tbody,
-    html.dark-theme thead {
-      background-color: #24272d !important;
     }
 
     html.dark-theme ::-webkit-scrollbar-track {
