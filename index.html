@@ -112,6 +112,152 @@
       color: #7d5f5a;
     }
 
+    /* Modo escuro completo */
+    .theme-toggle {
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      width: 68px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 999px;
+      background: rgba(70, 18, 18, 0.32);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      padding: 0;
+      z-index: 20;
+      backdrop-filter: blur(5px);
+    }
+
+    .theme-toggle .theme-icon {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .theme-toggle .theme-sun {
+      left: 8px;
+      color: #ffd36a;
+    }
+
+    .theme-toggle .theme-moon {
+      right: 8px;
+      color: #d8ddff;
+    }
+
+    .theme-toggle .theme-knob {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f9f7f2;
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.28);
+      transition: transform 180ms ease, background-color 180ms ease;
+      z-index: 1;
+    }
+
+    html.dark-theme .theme-toggle .theme-knob {
+      transform: translateX(34px);
+      background: #292b33;
+    }
+
+    html.dark-theme,
+    html.dark-theme body {
+      background-color: #17181c !important;
+      color: #e8e4dc !important;
+    }
+
+    html.dark-theme .parchment-bg,
+    html.dark-theme #ficha-card-export,
+    html.dark-theme #painel-resultado-encontro,
+    html.dark-theme #pf-previa-render,
+    html.dark-theme #lista-grimorio,
+    html.dark-theme #lista-grimorio-completa {
+      background-color: #202126 !important;
+    }
+
+    html.dark-theme main section,
+    html.dark-theme main article,
+    html.dark-theme main [class*="bg-white"],
+    html.dark-theme main [class*="bg-pergaminho"],
+    html.dark-theme main [class*="bg-pergaminhoEscuro"],
+    html.dark-theme main [class*="bg-[#fbf8f1]"] {
+      background-color: #292a30 !important;
+    }
+
+    html.dark-theme #ficha-oficial-render,
+    html.dark-theme #painel-resultado-encontro,
+    html.dark-theme #pf-previa-render,
+    html.dark-theme .ally-section {
+      color: #e8e4dc !important;
+    }
+
+    html.dark-theme main [class*="text-tinta"],
+    html.dark-theme main [class*="text-tintaSuave"],
+    html.dark-theme main p,
+    html.dark-theme main label,
+    html.dark-theme main td,
+    html.dark-theme main th,
+    html.dark-theme main span:not([class*="text-carmesim"]):not([class*="text-white"]) {
+      color: #d5d1c9 !important;
+    }
+
+    html.dark-theme main [class*="text-carmesim"] {
+      color: #ef7a72 !important;
+    }
+
+    html.dark-theme main [class*="border-pergaminhoBorda"],
+    html.dark-theme main [class*="border-carmesim"],
+    html.dark-theme .grimoire-border,
+    html.dark-theme .ally-section {
+      border-color: #5a5148 !important;
+    }
+
+    html.dark-theme .ally-section {
+      background-color: #343238 !important;
+      border-left-color: #9b7772 !important;
+    }
+
+    html.dark-theme .ally-section strong {
+      color: #ef7a72 !important;
+    }
+
+    html.dark-theme input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+    html.dark-theme select,
+    html.dark-theme textarea {
+      background-color: #17181c !important;
+      border-color: #5a5148 !important;
+      color: #eeeae2 !important;
+    }
+
+    html.dark-theme input::placeholder,
+    html.dark-theme textarea::placeholder {
+      color: #918d87 !important;
+    }
+
+    html.dark-theme .statblock-divider,
+    html.dark-theme .statblock-divider-full {
+      background-color: #6f6a64 !important;
+    }
+
+    html.dark-theme ::-webkit-scrollbar-track {
+      background: #202126;
+    }
+
+    html.dark-theme ::-webkit-scrollbar-thumb {
+      background: #7f2825;
+    }
+
     .drag-handle {
       cursor: grab;
       touch-action: none;
@@ -522,6 +668,11 @@
   <div class="max-w-[1440px] w-full mx-auto parchment-bg grimoire-border rounded-xl overflow-hidden">
 
     <header class="bg-carmesim text-[#f9f7f2] px-4 sm:px-8 py-5 border-b-4 border-dourado relative no-print" style="background-color: rgb(210, 39, 49) !important;">
+      <button id="theme-toggle" type="button" class="theme-toggle" role="switch" aria-label="Ativar modo escuro" aria-checked="false" title="Alternar modo claro/escuro">
+        <span class="theme-icon theme-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
+        <span class="theme-knob" aria-hidden="true"></span>
+      </button>
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="min-w-0">
           <div class="flex min-w-0 items-center gap-3 sm:gap-4">
@@ -7168,6 +7319,27 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      const themeRoot = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        const savedTheme = localStorage.getItem('forja-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const startDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+
+        const applyTheme = (isDark, persist) => {
+          themeRoot.classList.toggle('dark-theme', isDark);
+          themeToggle.setAttribute('aria-checked', isDark ? 'true' : 'false');
+          themeToggle.setAttribute('aria-label', isDark ? 'Ativar modo claro' : 'Ativar modo escuro');
+          themeToggle.title = isDark ? 'Modo escuro ativado' : 'Modo claro ativado';
+          if (persist) localStorage.setItem('forja-theme', isDark ? 'dark' : 'light');
+        };
+
+        applyTheme(startDark, false);
+        themeToggle.addEventListener('click', () => {
+          applyTheme(!themeRoot.classList.contains('dark-theme'), true);
+        });
+      }
+
       try {
         const salvo = localStorage.getItem('t20_forja_grimorio');
         if (salvo) {
