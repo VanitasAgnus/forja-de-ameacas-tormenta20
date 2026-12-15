@@ -625,7 +625,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="min-w-0">
           <div class="flex min-w-0 items-center gap-3 sm:gap-4">
-            <img src="/emblema-forja-de-ameacas.png" alt="Emblema Forja de Ameaças — Tormenta20" class="h-28 w-28 sm:h-32 sm:w-32 shrink-0 object-contain">
+            <img src="./emblema-forja-de-ameacas.png" alt="Emblema Forja de Ameaças — Tormenta20" class="h-28 w-28 sm:h-32 sm:w-32 shrink-0 object-contain">
             <div class="min-w-0">
               <div class="hidden sm:flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-[#f3ded9] font-semibold">
               <span>Manual de Criação de Ameaças &amp; Bestiário</span>
@@ -724,21 +724,21 @@
                 <input type="hidden" id="c-papel" value="Solo">
                 <div id="legenda-papeis-combate" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <button type="button" data-papel-card="Solo" onclick="selecionarPapelCombate('Solo')" class="flex items-center gap-2.5 p-2 rounded-lg border-2 border-carmesim bg-white text-left shadow-sm transition cursor-pointer">
-                    <img src="/assets/aistudio/Solo_2c095a4b.png" alt="Ícone Solo (Dragão)" class="w-7 h-7 object-contain shrink-0">
+                    <img src="./assets/aistudio/Solo_2c095a4b.png" alt="Ícone Solo (Dragão)" class="w-7 h-7 object-contain shrink-0">
                     <div class="min-w-0">
                       <div class="text-xs font-bold text-carmesim leading-tight">Solo</div>
                       <div class="text-[10px] text-tintaSuave leading-snug">Equilibrado; ideal para lutas sozinho ou liderando grupos.</div>
                     </div>
                   </button>
                   <button type="button" data-papel-card="Lacaio" onclick="selecionarPapelCombate('Lacaio')" class="flex items-center gap-2.5 p-2 rounded-lg border border-pergaminhoBorda bg-white/80 hover:bg-white text-left transition cursor-pointer">
-                    <img src="/assets/aistudio/Lacaio_2fefeb86.png" alt="Ícone Lacaio (Garras)" class="w-7 h-7 object-contain shrink-0">
+                    <img src="./assets/aistudio/Lacaio_2fefeb86.png" alt="Ícone Lacaio (Garras)" class="w-7 h-7 object-contain shrink-0">
                     <div class="min-w-0">
                       <div class="text-xs font-bold text-tinta leading-tight">Lacaio</div>
                       <div class="text-[10px] text-tintaSuave leading-snug">Mais ataque e dano, menos defesa; feito para combates em grupo.</div>
                     </div>
                   </button>
                   <button type="button" data-papel-card="Especial" onclick="selecionarPapelCombate('Especial')" class="flex items-center gap-2.5 p-2 rounded-lg border border-pergaminhoBorda bg-white/80 hover:bg-white text-left transition cursor-pointer">
-                    <img src="/assets/aistudio/Especial_c51c4a2c.png" alt="Ícone Especial (Olho)" class="w-7 h-7 object-contain shrink-0">
+                    <img src="./assets/aistudio/Especial_c51c4a2c.png" alt="Ícone Especial (Olho)" class="w-7 h-7 object-contain shrink-0">
                     <div class="min-w-0">
                       <div class="text-xs font-bold text-tinta leading-tight">Especial</div>
                       <div class="text-[10px] text-tintaSuave leading-snug">Menos ataque e defesa, mas maior CD e mais habilidades; focado em efeitos variados.</div>
@@ -1530,7 +1530,7 @@
         <div class="statblock-divider my-1.5"></div>
 
         <p class="italic text-base text-tintaSuave">
-          Monstro Grande <img src="/assets/aistudio/Solo_2c095a4b.png" alt="Solo (Dragão)" title="Solo" class="papel-icone-ficha">
+          Monstro Grande <img src="./assets/aistudio/Solo_2c095a4b.png" alt="Solo (Dragão)" title="Solo" class="papel-icone-ficha">
         </p>
 
         <p class="mt-1.5">
@@ -2563,18 +2563,18 @@
     }
 
     const ICONES_PAPEL = {
-      Solo: { src: '/assets/aistudio/Solo_2c095a4b.png', alt: 'Solo (Dragão)', label: 'Solo' },
-      Lacaio: { src: '/assets/aistudio/Lacaio_2fefeb86.png', alt: 'Lacaio (Garras)', label: 'Lacaio' },
-      Especial: { src: '/assets/aistudio/Especial_c51c4a2c.png', alt: 'Especial (Olho)', label: 'Especial' }
+      Solo: { src: './assets/aistudio/Solo_2c095a4b.png', alt: 'Solo (Dragão)', label: 'Solo' },
+      Lacaio: { src: './assets/aistudio/Lacaio_2fefeb86.png', alt: 'Lacaio (Garras)', label: 'Lacaio' },
+      Especial: { src: './assets/aistudio/Especial_c51c4a2c.png', alt: 'Especial (Olho)', label: 'Especial' }
     };
 
     const ICONES_HABILIDADE_MARCACAO = {
-      bando: { src: '/assets/aistudio/Bando_c707855c.png', alt: 'Bando', label: 'Bando' },
-      enxame: { src: '/assets/aistudio/Enxame_52b4e3da.png', alt: 'Enxame', label: 'Enxame' }
+      bando: { src: './assets/aistudio/Bando_c707855c.png', alt: 'Bando', label: 'Bando' },
+      enxame: { src: './assets/aistudio/Enxame_52b4e3da.png', alt: 'Enxame', label: 'Enxame' }
     };
 
     const ICONE_MAGICA = {
-      src: '/assets/aistudio/Magica_2f593e73.png',
+      src: './assets/aistudio/Magica_2f593e73.png',
       alt: 'Habilidade Mágica',
       title: 'Habilidade Mágica'
     };
