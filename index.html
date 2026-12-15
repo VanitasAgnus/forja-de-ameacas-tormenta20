@@ -125,6 +125,25 @@
       backdrop-filter: blur(5px);
     }
 
+    .app-version {
+      position: absolute;
+      top: 18px;
+      right: 96px;
+      z-index: 20;
+      min-width: 42px;
+      padding: 4px 7px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 999px;
+      background: rgba(70, 18, 18, 0.32);
+      color: #f9f7f2;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
     .theme-toggle .theme-icon {
       position: absolute;
       top: 50%;
@@ -621,6 +640,7 @@
   <div class="max-w-[1440px] w-full mx-auto parchment-bg grimoire-border rounded-xl overflow-hidden">
 
     <header class="bg-carmesim text-[#f9f7f2] px-4 sm:px-8 py-5 border-b-4 border-dourado relative no-print" style="background-color: rgb(210, 39, 49) !important;">
+      <span id="app-version" class="app-version" aria-label="Versão v5.3">v5.3</span>
       <button id="theme-toggle" type="button" class="theme-toggle" role="switch" aria-label="Ativar modo escuro" aria-checked="false" title="Alternar modo claro/escuro">
         <span class="theme-icon theme-sun" aria-hidden="true">☀</span>
         <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
