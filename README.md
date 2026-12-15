@@ -8,15 +8,15 @@ A Forja de Ameaças é uma ferramenta de apoio para mestres de **Tormenta20 — 
 
 ---
 
-## Atualização v5.5
+## Atualização v5.6
 
-A versão v5.5 é a versão publicada no site e está organizada em módulos acessíveis pela navegação principal. O Criador de Ameaças mantém o processo em sete etapas e oferece recursos para montar ataques, ajustar dano, selecionar habilidades e poderes, preencher atributos e perícias e definir equipamentos e recompensas.
+A versão v5.6 é a versão publicada no site e está organizada em módulos acessíveis pela navegação principal. O Criador de Ameaças mantém o processo em sete etapas e oferece recursos para montar ataques, ajustar dano, selecionar habilidades e poderes, preencher atributos e perícias e definir equipamentos e recompensas.
 
 O catálogo de habilidades apresenta opções organizadas por categorias — como defesa, sentidos, ataque e mobilidade — e inclui capacidades especiais e magias separadas por círculos. A ficha também oferece ações para copiar o texto, imprimir, trabalhar com JSON e salvar ou abrir criaturas.
 
 A aplicação reúne ainda a Calculadora de Encontros, o Gerador de Encontros Aleatórios, o Gerador de Tesouros e Recompensas, o Bestiário Salvo e a tabela de parâmetros de criaturas.
 
-> **Nota de versão:** a v5.5 é a versão publicada no site. As ameaças guardadas no Bestiário ficam no armazenamento local do navegador; exporte backups JSON para preservar suas criações.
+> **Nota de versão:** a v5.6 é a versão publicada no site. As ameaças guardadas no Bestiário ficam no armazenamento local do navegador; exporte backups JSON para preservar suas criações.
 
 ---
 
