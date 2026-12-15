@@ -6759,6 +6759,7 @@
           windowHeight: Math.max(1200, h + 120),
           onclone: (clonedDoc, clonedEl) => {
             clonedDoc.documentElement.style.overflow = 'visible';
+            clonedDoc.documentElement.classList.remove('dark-theme');
             clonedDoc.body.style.overflow = 'visible';
             clonedDoc.body.style.margin = '0';
             clonedDoc.body.style.padding = '0';
@@ -6771,6 +6772,26 @@
             clonedEl.style.top = '0px';
             clonedEl.style.left = '0px';
             clonedEl.style.zIndex = '1';
+            clonedEl.style.background = '#fbf8f1';
+            clonedEl.style.color = '#262320';
+            clonedEl.style.borderColor = '#a32924';
+
+            const folha = clonedEl.querySelector('#ficha-oficial-render') || clonedEl;
+            folha.style.background = '#fbf8f1';
+            folha.style.color = '#262320';
+
+            clonedDoc.querySelectorAll('#ficha-card-export p, #ficha-card-export span, #ficha-card-export div, #ficha-oficial-render p, #ficha-oficial-render span').forEach((el) => {
+              if (!el.closest('.threat-name') && !el.classList.contains('threat-name') && !el.classList.contains('threat-nd')) {
+                el.style.color = '#575049';
+              }
+            });
+            clonedDoc.querySelectorAll('#ficha-card-export strong, #ficha-oficial-render strong, #ficha-card-export .threat-name, #ficha-card-export .threat-nd').forEach((el) => {
+              el.style.color = '#a32924';
+            });
+            clonedDoc.querySelectorAll('#ficha-card-export .statblock-divider, #ficha-card-export .statblock-divider-full').forEach((el) => {
+              el.style.background = '#a32924';
+              el.style.height = el.classList.contains('statblock-divider-full') ? '1.5px' : '2px';
+            });
           }
         });
         return { canvas, textoPosicionado, quebrasSeguras, escalaCss: canvas.width / w };
