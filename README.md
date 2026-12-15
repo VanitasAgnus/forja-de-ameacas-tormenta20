@@ -4,7 +4,7 @@
 
 [**Acessar a Forja de Ameaças**](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/)
 
-A Forja de Ameaças é uma ferramenta de apoio para mestres de **Tormenta20 — Edição Jogo do Ano**. O projeto reúne, em uma única página, um criador guiado de criaturas, ferramentas de preparação de encontros, geradores aleatórios, um bestiário pessoal e tabelas de referência.
+A Forja de Ameaças é uma ferramenta de apoio para mestres de **Tormenta20 — Edição Jogo do Ano**. O projeto reúne, em uma aplicação web, um criador guiado de criaturas, ferramentas de preparação de encontros, geradores aleatórios, um bestiário pessoal e tabelas de referência.
 
 ---
 
@@ -111,6 +111,16 @@ Os valores servem como apoio durante a criação e o ajuste de ameaças.
 - Google Fonts
 
 A aplicação é executada diretamente no navegador, sem necessidade de instalação ou processo de compilação.
+
+### Arquivos do site
+
+- `index.html`: estrutura e conteúdo da página.
+- `css/styles.css`: estilos da interface e regras responsivas.
+- `js/tailwind.config.js`: configuração visual do Tailwind CSS.
+- `js/app.js`: lógica do criador, encontros, Bestiário e exportações.
+- `assets/icons/`: ícones de papéis e habilidades.
+- `emblema-forja-de-ameacas.png`: emblema usado na página.
+- `favicon.ico` e `favicon.png`: ícones da aba do navegador.
 
 ## Observações
 
