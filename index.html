@@ -5183,6 +5183,10 @@
         const resultado = parseInt(String(entrada).trim(), 10);
         return Number.isNaN(resultado) ? fallback : resultado;
       };
+      const limparMarcadoresRoll20 = texto => String(texto || '')
+        .replace(/🅞/gu, '')
+        .replace(/[ \t]{2,}/g, ' ')
+        .trim();
       const numeroAtributo = (nome, fallback = 0) => numero(valor(`menace_${nome}`, nome, `${nome}_mod`), fallback);
       const ndOriginal = String(valor('menace_nd', 'nd') || '1/4').trim().replace(',', '.');
       const nd = ndOriginal === '0' ? '1/4' : ndOriginal;
@@ -5194,8 +5198,12 @@
       const subtipo = (tipoTrecho.match(/^\(([^)]+)\)/) || [])[1] || '';
       const tamanhos = ['Minúsculo', 'Pequeno', 'Médio', 'Grande', 'Enorme', 'Colossal'];
       const tamanho = tamanhos.find(opcao => identidade.toLowerCase().includes(opcao.toLowerCase())) || 'Médio';
-      const papelIndicado = (identidade.match(/\((Lacaio|Bando|Solo)\)/i) || [])[1] || '';
+      const papelIndicado = (identidade.match(/(?:^|\s|\()(Lacaio|Solo|Especial)\s*\)*\s*$/i) || [])[1] || '';
       const papel = papelIndicado ? papelIndicado[0].toUpperCase() + papelIndicado.slice(1).toLowerCase() : 'Solo';
+      const deslocamentoOriginal = String(valor('menace_desloc') || '9m')
+        .replace(/(\d+)\s*⬜/gu, '$1q')
+        .replace(/(\d+m)\s*\((\d+q)\)/giu, '$1 ($2)');
+      const deslocamento = limparMarcadoresRoll20(deslocamentoOriginal);
       const metadeND = ndParaNumero(ndValido) < 2 ? 0 : Math.floor(ndParaNumero(ndValido) / 2);
 
       const grupos = {};
@@ -5256,14 +5264,17 @@
 
       const habilidades = Object.values(grupos)
         .filter(grupo => ['menaceabilities', 'abilities'].includes(grupo.secao))
-        .map((grupo, indice) => ({
-          id: Date.now() + 1000 + indice,
-          nome: String(grupo.menacenameability || grupo.nameability || '').trim(),
-          acao: '',
-          pm: '',
-          magica: false,
-          desc: String(grupo.menaceabilitydescription || grupo.abilitydescription || '').trim()
-        }))
+        .map((grupo, indice) => {
+          const descricaoOriginal = String(grupo.menaceabilitydescription || grupo.abilitydescription || '').trim();
+          return {
+            id: Date.now() + 1000 + indice,
+            nome: String(grupo.menacenameability || grupo.nameability || '').trim(),
+            acao: '',
+            pm: '',
+            magica: descricaoOriginal.includes('🅞'),
+            desc: limparMarcadoresRoll20(descricaoOriginal)
+          };
+        })
         .filter(habilidade => habilidade.nome)
         .filter((habilidade, indice, lista) =>
           lista.findIndex(outra => outra.nome.toLowerCase() === habilidade.nome.toLowerCase() && outra.desc === habilidade.desc) === indice
@@ -5337,7 +5348,7 @@
         percTreinada: true,
         sentidos,
         lore: String(personagem.bio || ''),
-        deslocamento: String(valor('menace_desloc') || '9m'),
+        deslocamento,
         rd: String(valor('menace_resist') || ''),
         usarPM: numero(valor('menace_mp'), 0) > 0,
         pm: numero(valor('menace_mp')),
