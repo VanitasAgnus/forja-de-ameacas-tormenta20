@@ -112,25 +112,6 @@
       color: #7d5f5a;
     }
 
-    .app-version {
-      position: absolute;
-      top: 18px;
-      right: 96px;
-      z-index: 20;
-      min-width: 42px;
-      padding: 4px 7px;
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      border-radius: 999px;
-      background: rgba(70, 18, 18, 0.32);
-      color: #f9f7f2;
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      line-height: 1;
-      font-weight: 800;
-      text-align: center;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
-    }
-
     .drag-handle {
       cursor: grab;
       touch-action: none;
@@ -154,10 +135,10 @@
 
     .magic-symbol {
       display: inline-block !important;
-      width: 1.45em;
-      height: 1.45em;
+      width: 1.1em;
+      height: 1.1em;
       object-fit: contain;
-      vertical-align: -0.30em;
+      vertical-align: -0.15em;
       margin-left: 0.2rem;
     }
 
@@ -500,12 +481,10 @@
   }
   #ficha-export-wrapper #ficha-oficial-render .magic-symbol {
     display: inline-block !important;
-    width: 1.25em !important;
-    height: 1.25em !important;
+    width: 1.1em !important;
+    height: 1.1em !important;
     object-fit: contain !important;
-    vertical-align: middle !important;
-    position: relative;
-    top: 0.2em;
+    vertical-align: -0.15em !important;
     margin-left: 0.2rem !important;
   }
   #ficha-export-wrapper #ficha-oficial-render .threat-lore {
@@ -520,12 +499,10 @@
   .papel-icone-ficha,
   #ficha-export-wrapper #ficha-oficial-render .papel-icone-ficha {
     display: inline-block !important;
-    width: 1.25em !important;
-    height: 1.25em !important;
+    width: 1.1em !important;
+    height: 1.1em !important;
     object-fit: contain !important;
-    vertical-align: middle !important;
-    position: relative;
-    top: 0.2em;
+    vertical-align: -0.15em !important;
     margin-left: 0.25rem !important;
   }
 </style>
@@ -541,7 +518,6 @@
   <div class="max-w-[1440px] w-full mx-auto parchment-bg grimoire-border rounded-xl overflow-hidden">
 
     <header class="bg-carmesim text-[#f9f7f2] px-4 sm:px-8 py-5 border-b-4 border-dourado relative no-print" style="background-color: rgb(210, 39, 49) !important;">
-      <span id="app-version" class="app-version" aria-label="Versão v5.6">v5.6</span>
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="min-w-0">
           <div class="flex min-w-0 items-center gap-3 sm:gap-4">
@@ -1815,7 +1791,7 @@
                 </span>
               </div>
               <p class="text-xs sm:text-sm text-tintaSuave mt-0.5">
-                Gerencie ameaças salvas no seu Bestiário, importe JSON e envie fichas para o Criador ou para um Encontro.
+                Gerencie ameaças salvas no seu Bestiário, importe JSON da Forja ou fichas de personagem do Roll20 e envie fichas para o Criador ou para um Encontro.
               </p>
             </div>
             <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
@@ -5185,12 +5161,211 @@
       mostrarToast('Bestiário completo exportado em JSON!');
     }
 
+    function converterFichaRoll20ParaAmeaca(exportacao) {
+      const personagem = exportacao && exportacao.character;
+      if (!personagem || !Array.isArray(personagem.attribs)) return null;
+
+      const atributosOriginais = {};
+      personagem.attribs.forEach(atributo => {
+        if (atributo && atributo.name) {
+          atributosOriginais[String(atributo.name).toLowerCase()] = atributo.current;
+        }
+      });
+
+      const valor = (...nomes) => {
+        for (const nome of nomes) {
+          const atual = atributosOriginais[nome.toLowerCase()];
+          if (atual !== undefined && atual !== null && String(atual).trim() !== '') return atual;
+        }
+        return '';
+      };
+      const numero = (entrada, fallback = 0) => {
+        const resultado = parseInt(String(entrada).trim(), 10);
+        return Number.isNaN(resultado) ? fallback : resultado;
+      };
+      const numeroAtributo = (nome, fallback = 0) => numero(valor(`menace_${nome}`, nome, `${nome}_mod`), fallback);
+      const ndOriginal = String(valor('menace_nd', 'nd') || '1/4').trim().replace(',', '.');
+      const nd = ndOriginal === '0' ? '1/4' : ndOriginal;
+      const ndValido = /^(1\/4|1\/2|[1-9]|1[0-9]|20|S\+?)$/.test(nd) ? nd : '1/4';
+      const identidade = String(valor('menace_type_size') || '');
+      const tipos = ['Animal', 'Construto', 'Espírito', 'Humanoide', 'Monstro', 'Morto-Vivo'];
+      const tipoEncontrado = tipos.find(tipo => identidade.toLowerCase().startsWith(tipo.toLowerCase())) || 'Humanoide';
+      const tipoTrecho = identidade.slice(tipoEncontrado.length).trim();
+      const subtipo = (tipoTrecho.match(/^\(([^)]+)\)/) || [])[1] || '';
+      const tamanhos = ['Minúsculo', 'Pequeno', 'Médio', 'Grande', 'Enorme', 'Colossal'];
+      const tamanho = tamanhos.find(opcao => identidade.toLowerCase().includes(opcao.toLowerCase())) || 'Médio';
+      const papelIndicado = (identidade.match(/\((Lacaio|Bando|Solo)\)/i) || [])[1] || '';
+      const papel = papelIndicado ? papelIndicado[0].toUpperCase() + papelIndicado.slice(1).toLowerCase() : 'Solo';
+      const metadeND = ndParaNumero(ndValido) < 2 ? 0 : Math.floor(ndParaNumero(ndValido) / 2);
+
+      const grupos = {};
+      personagem.attribs.forEach(atributo => {
+        if (!atributo || !atributo.name) return;
+        const correspondencia = String(atributo.name).match(/^repeating_(menacemelee|menaceranged|menaceabilities|abilities|attacks)_(.+)_([^_]+)$/i);
+        if (!correspondencia) return;
+        const [, secao, id, campo] = correspondencia;
+        const chave = `${secao.toLowerCase()}_${id}`;
+        if (!grupos[chave]) grupos[chave] = { secao: secao.toLowerCase() };
+        grupos[chave][campo.toLowerCase()] = atributo.current;
+      });
+
+      let ataquesGrupos = Object.values(grupos).filter(grupo =>
+        ['menacemelee', 'menaceranged'].includes(grupo.secao) &&
+        (grupo.nomeataque || grupo.melee_list || grupo.ranged_list || grupo.danoataque || grupo.meleedescription || grupo.rangeddescription)
+      );
+      if (ataquesGrupos.length === 0) {
+        ataquesGrupos = Object.values(grupos).filter(grupo =>
+          grupo.secao === 'attacks' && (grupo.nomeataque || grupo.danoataque || grupo.ataquedescricao)
+        );
+      }
+      const ataques = ataquesGrupos.map((grupo, indice) => {
+        const descricao = String(grupo.meleedescription || grupo.rangeddescription || grupo.ataquedescricao || '');
+        const nome = String(grupo.nomeataque || grupo.melee_list || grupo.ranged_list || grupo.nome || '').trim();
+        const danoTexto = String(grupo.danoataque || (descricao.match(/\d+\s*d\s*\d+(?:\s*[+-]\s*\d+)*/i) || [])[0] || '1d6');
+        const dados = danoTexto.match(/(\d+)\s*d\s*(\d+)(.*)/i);
+        const sufixoDano = dados ? dados[3] : '';
+        const bonusNoDano = (sufixoDano.match(/[+-]\s*\d+/g) || []).reduce((soma, parte) => soma + numero(parte.replace(/\s/g, ''), 0), 0);
+        const extrasSeparados = sufixoDano.trim()
+          ? 0
+          : numero(grupo.danoextraataque, 0) + numero(grupo.modatributodano, 0);
+        const bonusDescrito = descricao.match(/^\s*([+-]?\d+)\s*\(/);
+        const bonusAtaque = bonusDescrito
+          ? numero(bonusDescrito[1], 0)
+          : (grupo.bonusataque !== undefined && grupo.bonusataque !== '' ? numero(grupo.bonusataque, 0) : null);
+
+        return {
+          id: Date.now() + indice,
+          tipo: grupo.secao === 'menaceranged' ? 'À Distância' : 'Corpo a Corpo',
+          nome: nome || `Ataque ${indice + 1}`,
+          bonusAtaque,
+          qtdDados: dados ? Math.max(1, numero(dados[1], 1)) : 1,
+          faceDado: dados ? Math.max(2, numero(dados[2], 6)) : 6,
+          bonusDano: bonusNoDano + extrasSeparados,
+          margemCritico: numero(grupo.margemcriticoataque, 20),
+          multCritico: numero(grupo.multiplicadorcriticoataque, 2),
+          conector: 'e',
+          qtdAtaques: Math.max(1, numero(grupo.qtdataques, 1)),
+          extraAtivo: false,
+          extraQtdDados: 1,
+          extraFaceDado: 6,
+          extraBonusDano: 0,
+          extraTipoDano: 'fogo',
+          extraEfeito: String(grupo.ataquedescricao || '')
+        };
+      });
+
+      const habilidades = Object.values(grupos)
+        .filter(grupo => ['menaceabilities', 'abilities'].includes(grupo.secao))
+        .map((grupo, indice) => ({
+          id: Date.now() + 1000 + indice,
+          nome: String(grupo.menacenameability || grupo.nameability || '').trim(),
+          acao: '',
+          pm: '',
+          magica: false,
+          desc: String(grupo.menaceabilitydescription || grupo.abilitydescription || '').trim()
+        }))
+        .filter(habilidade => habilidade.nome)
+        .filter((habilidade, indice, lista) =>
+          lista.findIndex(outra => outra.nome.toLowerCase() === habilidade.nome.toLowerCase() && outra.desc === habilidade.desc) === indice
+        );
+
+      const periciasRoll20 = [
+        ['acrobacia', 'Acrobacia', 'des'], ['adestramento', 'Adestramento', 'car'],
+        ['atletismo', 'Atletismo', 'for'], ['atuacao', 'Atuação', 'car'],
+        ['cavalgar', 'Cavalgar', 'des'], ['conhecimento', 'Conhecimento', 'int'],
+        ['cura', 'Cura', 'sab'], ['diplomacia', 'Diplomacia', 'car'],
+        ['enganacao', 'Enganação', 'car'], ['furtividade', 'Furtividade', 'des'],
+        ['guerra', 'Guerra', 'int'], ['intimidacao', 'Intimidação', 'car'],
+        ['intuicao', 'Intuição', 'sab'], ['investigacao', 'Investigação', 'int'],
+        ['jogatina', 'Jogatina', 'car'], ['ladinagem', 'Ladinagem', 'des'],
+        ['luta', 'Luta', 'for'], ['misticismo', 'Misticismo', 'int'],
+        ['nobreza', 'Nobreza', 'int'], ['oficio', 'Ofício', 'int'],
+        ['pilotagem', 'Pilotagem', 'des'],
+        ['pontaria', 'Pontaria', 'des'], ['religiao', 'Religião', 'sab'],
+        ['sobrevivencia', 'Sobrevivência', 'sab']
+      ];
+      const atributosEstado = {
+        For: { val: numeroAtributo('for'), nulo: false },
+        Des: { val: numeroAtributo('des'), nulo: false },
+        Con: { val: numeroAtributo('con'), nulo: false },
+        Int: { val: numeroAtributo('int'), nulo: false },
+        Sab: { val: numeroAtributo('sab'), nulo: false },
+        Car: { val: numeroAtributo('car'), nulo: false }
+      };
+      const pericias = periciasRoll20.flatMap(([chave, nome, atributo]) => {
+        const total = valor(`menace_${chave}total`, `${chave}total`);
+        if (total === '') return [];
+        const tamanhoExtra = chave === 'furtividade' ? (MODIFICADORES_TAMANHO[tamanho]?.furtividade || 0) : 0;
+        const bonusExtra = numero(total) - metadeND - atributosEstado[{ for: 'For', des: 'Des', con: 'Con', int: 'Int', sab: 'Sab', car: 'Car' }[atributo]].val - tamanhoExtra;
+        return bonusExtra === 0 ? [] : [{ nome, bonusExtra, treinada: false }];
+      });
+
+      let sentidos = String(valor('menace_perception') || '');
+      sentidos = sentidos.replace(/^Percepção\s*[+-]?\d+(?:\s*[^,;]*)?[,;]?\s*/i, '').trim();
+      const treasureCategory = String(valor('menace_treasures') || 'Nenhum').trim();
+      const categoriasTesouro = ['Nenhum', 'Metade', 'Padrão', 'Padrão (exceto itens alquímicos)', 'Dobro'];
+      const cdImportada = valor('menace_cd', 'cd');
+      const primeiraAtaque = ataques[0];
+      const danoAlvo = primeiraAtaque
+        ? Math.floor((primeiraAtaque.qtdDados * (primeiraAtaque.faceDado + 1) / 2) + primeiraAtaque.bonusDano)
+        : 0;
+
+      return {
+        id: Date.now(),
+        nome: String(valor('menace_name') || personagem.name || 'Ameaça Sem Nome').trim(),
+        conceito: '',
+        tipo: tipoEncontrado,
+        subtipo,
+        tamanho,
+        papel,
+        chefeFinal: false,
+        nd: ndValido,
+        ataque: primeiraAtaque && primeiraAtaque.bonusAtaque !== null ? primeiraAtaque.bonusAtaque : 0,
+        danoAlvo,
+        defesa: numero(valor('menace_defense', 'defesatotal'), 10),
+        pv: numero(valor('menace_hp', 'vidatotal', 'vida'), 1),
+        cd: numero(cdImportada, 10 + metadeND + atributosEstado.Car.val),
+        tierFort: 'forte',
+        tierRef: 'media',
+        tierVon: 'fraca',
+        fort: numero(valor('menace_fortitude', 'fortitudetotal')),
+        ref: numero(valor('menace_reflex', 'reflexototal')),
+        von: numero(valor('menace_will', 'vontadetotal')),
+        iniciativa: numero(valor('menace_init', 'iniciativatotal')),
+        iniTreinada: true,
+        percepcao: numero(valor('menace_percep', 'menace_perception', 'percepcaototal')),
+        percTreinada: true,
+        sentidos,
+        lore: String(personagem.bio || ''),
+        deslocamento: String(valor('menace_desloc') || '9m'),
+        rd: String(valor('menace_resist') || ''),
+        usarPM: numero(valor('menace_mp'), 0) > 0,
+        pm: numero(valor('menace_mp')),
+        tesouroCat: categoriasTesouro.includes(treasureCategory) ? treasureCategory : 'Nenhum',
+        equipamento: categoriasTesouro.includes(treasureCategory) ? String(valor('menace_treasure') || '') : treasureCategory,
+        recursos: '',
+        parceiroAtivo: false,
+        parceiroTipo: 'Parceiro',
+        parceiroIntro: '',
+        parceiroIniciante: '',
+        parceiroVeterano: '',
+        parceiroMestre: '',
+        estado: {
+          ataques,
+          habilidades,
+          atributos: atributosEstado,
+          pericias
+        }
+      };
+    }
+
     function importarJSONArquivo(event) {
       const arquivos = Array.from(event.target.files || []);
       if (arquivos.length === 0) return;
 
       let importadas = [];
       let arquivosInvalidos = 0;
+      let nDsAjustados = 0;
 
       Promise.all(arquivos.map(arquivo => new Promise((resolve) => {
         const leitor = new FileReader();
@@ -5203,6 +5378,14 @@
               if (fichasValidas.length !== parsed.length) arquivosInvalidos++;
             } else if (parsed && parsed.nome && parsed.estado) {
               importadas.push(parsed);
+            } else if (parsed && parsed.type === 'character' && parsed.character) {
+              const fichaConvertida = converterFichaRoll20ParaAmeaca(parsed);
+              if (fichaConvertida) {
+                importadas.push(fichaConvertida);
+                if (fichaConvertida.nd === '1/4' && parsed.character.attribs.some(atributo =>
+                  atributo && atributo.name === 'menace_nd' && String(atributo.current).trim() === '0'
+                )) nDsAjustados++;
+              } else arquivosInvalidos++;
             } else {
               arquivosInvalidos++;
             }
@@ -5223,6 +5406,9 @@
           renderizarGrimorio();
           renderizarGrimorioCompleto();
           mostrarToast(`${importadas.length} ameaça(s) importada(s) de ${arquivos.length} arquivo(s)!`);
+          if (nDsAjustados > 0) {
+            mostrarToast(`${nDsAjustados} ficha(s) com ND 0 ajustada(s) para ND 1/4, o menor valor disponível na Forja.`);
+          }
         } else {
           mostrarToast('Nenhum arquivo JSON continha fichas válidas.', 'erro');
         }

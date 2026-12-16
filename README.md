@@ -4,6 +4,8 @@
 
 [**Acessar a Forja de Ameaças**](https://vanitasagnus.github.io/forja-de-ameacas-tormenta20/)
 
+[**Código-fonte no GitHub**](https://github.com/VanitasAgnus/forja-de-ameacas-tormenta20)
+
 A Forja de Ameaças é uma ferramenta de apoio para mestres de **Tormenta20 — Edição Jogo do Ano**. O projeto reúne, em uma aplicação web, um criador guiado de criaturas, ferramentas de preparação de encontros, geradores aleatórios, um bestiário pessoal e tabelas de referência.
 
 ---
@@ -58,7 +60,7 @@ Ferramenta para gerar tesouros de combate e recompensas fora de combate ou avuls
 
 ### 5. Bestiário Salvo & Backup JSON
 
-Permite guardar, visualizar, editar, reutilizar e excluir ameaças criadas. O módulo também oferece exportação e importação de arquivos JSON para transportar ou restaurar o bestiário, além de exportar fichas selecionadas em PDF.
+Permite guardar, visualizar, editar, reutilizar e excluir ameaças criadas. O módulo também oferece exportação e importação de arquivos JSON da Forja e de fichas de personagem exportadas pelo Roll20, além de exportar fichas selecionadas em PDF.
 
 > **Importante:** os dados guardados no navegador ficam associados ao armazenamento local daquele navegador e dispositivo. Eles não são sincronizados automaticamente entre computadores ou navegadores. Exporte o backup JSON periodicamente para evitar perder suas fichas.
 
